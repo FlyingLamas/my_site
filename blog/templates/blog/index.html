@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    My Blog
+{% endblock %}
+
+{% block css_files %}
+    <link rel = "stylesheet" href = "{% static "blog/post.css" %}" />
+    <link rel = "stylesheet" href = "{% static "blog/index.css" %}" />
+{% endblock %}
+
+{% block content %}
+    {% comment %} <header id = "main-navigation">     
+        <h1><a href = "">Pranav's Blog</a></h1>
+        <nav>
+            <a href = "">All Posts</a>
+        </nav>
+    </header> {% endcomment %}
+    {% comment %} The above section is commented out because it was shifted entirely into base html file, since we will be using it multiple times. {% endcomment %}
+
+    {% comment %} Three sections will be added, because we want to create, a welcome section, all posts section, ad some info about ourselves. {% endcomment %}
+    {% comment %} The ids are added everywhere so we can isolate them and add styling to these sections. {% endcomment %}
+    <section id = "welcome">
+        <header>
+            <img src = "{% static "blog/images/black_llama.jpg" %}" alt = "Pranav - The author of this blog" />
+            <h2>PRANAV'S BLOG</h2>
+        </header>
+        <p>Hi, I am Pranav and I am a software developer.</p>        
+    </section>
+
+    <section id = "latest-posts">
+        <h2>My latest thoughts</h2>
+
+        <ul>
+            {% for post in posts %}
+                {% include "blog/includes/post.html" %}
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section id = "about">
+        <h2>What I DO</h2>
+        <p>
+            I am a programmer, I enjoy coding.
+        </p>
+        <p>
+            My goal is to keep on growing as a developer.
+        </p>
+    </section>
+
+
+{% endblock %}
+
+
+
+
+
